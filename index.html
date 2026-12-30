@@ -11,6 +11,8 @@
       --gold: #d4af37;
       --gold-soft: #f0cf65;
       --bg: #080808;
+      --mx: 50%;
+      --my: 0%;
     }
 
     * {
@@ -23,7 +25,9 @@
 
     body {
       background: var(--bg);
-      background-image: radial-gradient(circle at top, #1f1707 0%, #060606 68%);
+      background-image:
+        radial-gradient(circle 420px at var(--mx) var(--my), rgba(212, 175, 55, 0.14), transparent 70%),
+        radial-gradient(circle at top, #1f1707 0%, #060606 68%);
       color: #fff;
       min-height: 100vh;
       display: flex;
@@ -102,6 +106,12 @@
       border: 3px solid var(--gold);
       box-shadow: 0 6px 24px rgba(212, 175, 55, 0.3);
       margin-bottom: 14px;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .brand img:hover {
+      transform: scale(1.04) rotate(-2deg);
+      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.48);
     }
 
     .brand h1 {
@@ -136,7 +146,42 @@
       font-weight: 700;
       border: 2px solid #dfba54;
       box-shadow: 0 6px 14px rgba(0, 0, 0, 0.7), inset 0 2px 5px rgba(255, 255, 255, 0.25);
-      transition: transform 0.15s ease;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(14px);
+    }
+
+    body.ready .link-btn {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    body.ready .link-btn:nth-child(1) { transition-delay: 0.05s; }
+    body.ready .link-btn:nth-child(2) { transition-delay: 0.12s; }
+    body.ready .link-btn:nth-child(3) { transition-delay: 0.19s; }
+    body.ready .link-btn:nth-child(4) { transition-delay: 0.26s; }
+
+    .link-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+      transform: skewX(-18deg);
+      transition: left 0.65s ease;
+      pointer-events: none;
+    }
+
+    .link-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.8), 0 0 14px rgba(212, 175, 55, 0.22);
+    }
+
+    .link-btn:hover::after {
+      left: 140%;
     }
 
     .link-btn:active {
@@ -155,37 +200,84 @@
       font-size: 28px;
       border: 2.5px solid #ecc965;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.7);
+      z-index: 2;
     }
 
     .link-btn span {
       margin-left: 32px;
+      z-index: 2;
     }
 
-    .wa {
-      background: linear-gradient(180deg, #25d366 0%, #128c7e 100%);
-    }
-    .wa .ico {
-      background: #128c7e;
+    .copy-tag {
+      position: absolute;
+      right: 14px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      z-index: 3;
+      transition: background 0.2s ease, transform 0.15s ease;
     }
 
-    .ig {
-      background: linear-gradient(90deg, #f58529 0%, #dd2a7b 55%, #8134af 100%);
-    }
-    .ig .ico {
-      background: #d62976;
+    .copy-tag:hover {
+      background: rgba(0, 0, 0, 0.6);
     }
 
-    .fb {
-      background: linear-gradient(180deg, #1877f2 0%, #0d4ea6 100%);
+    .copy-tag:active {
+      transform: scale(0.92);
     }
-    .fb .ico {
-      background: #0d4ea6;
+
+    .wa { background: linear-gradient(180deg, #25d366 0%, #128c7e 100%); }
+    .wa .ico { background: #128c7e; }
+
+    .ig { background: linear-gradient(90deg, #f58529 0%, #dd2a7b 55%, #8134af 100%); }
+    .ig .ico { background: #d62976; }
+
+    .fb { background: linear-gradient(180deg, #1877f2 0%, #0d4ea6 100%); }
+    .fb .ico { background: #0d4ea6; }
+
+    .tt { background: linear-gradient(180deg, #2a2a2a 0%, #0c0c0c 100%); }
+    .tt .ico {
+      background: #111;
+      text-shadow: -2px -2px 0 #25f4ee, 2px 2px 0 #fe2c55;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #18140a;
+      color: var(--gold-soft);
+      border: 1px solid var(--gold);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 1000;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
 
     footer {
       margin-top: 38px;
       font-size: 13px;
       color: #a89356;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .link-btn, .bar-fill, .toast { transition: none; animation: none; }
+      .link-btn { opacity: 1; transform: none; }
     }
   </style>
 </head>
@@ -206,31 +298,77 @@
     </div>
 
     <div class="links">
-      <a href="https://wa.me/message/MI7EIEQOFMPVP1" target="_blank" class="link-btn wa">
+      <a href="https://wa.me/message/MI7EIEQOFMPVP1" target="_blank" rel="noopener" class="link-btn wa">
         <div class="ico"><i class="fab fa-whatsapp"></i></div>
         <span>واتساب</span>
+        <button type="button" class="copy-tag" data-copy="https://wa.me/message/MI7EIEQOFMPVP1">نسخ</button>
       </a>
 
-      <a href="https://www.instagram.com/alanas3901?utm_source=qr&bqrl=MW5wdnNhdzQ1cnZ0YQ==" target="_blank" class="link-btn ig">
+      <a href="https://www.instagram.com/alanas3901?utm_source=qr&bqrl=MW5wdnNhdzQ1cnZ0YQ==" target="_blank" rel="noopener" class="link-btn ig">
         <div class="ico"><i class="fab fa-instagram"></i></div>
         <span>إنستغرام</span>
       </a>
 
-      <a href="https://www.facebook.com/share/1CnGbhof5C/" target="_blank" class="link-btn fb">
+      <a href="https://www.facebook.com/share/1CnGbhof5C/" target="_blank" rel="noopener" class="link-btn fb">
         <div class="ico"><i class="fab fa-facebook-f"></i></div>
         <span>فيسبوك</span>
+      </a>
+
+      <a href="https://www.tiktok.com/@sabet.anas3000?lang=en&is_from_webapp=1&sender_device=mobile&sender_web_id=7725051255505585703" target="_blank" rel="noopener" class="link-btn tt">
+        <div class="ico"><i class="fab fa-tiktok"></i></div>
+        <span>تيك توك</span>
       </a>
     </div>
 
     <footer>للاستفسار والتواصل المباشر</footer>
   </main>
 
+  <div id="toast" class="toast">تم نسخ الرابط</div>
+
   <script>
-    window.addEventListener('load', function () {
-      setTimeout(function () {
-        document.getElementById('loader').classList.add('done');
-      }, 1500);
-    });
+    (function () {
+      const loader = document.getElementById('loader');
+      const toast = document.getElementById('toast');
+      let toastTimer;
+
+      function hideLoader() {
+        if (!loader || loader.classList.contains('done')) return;
+        loader.classList.add('done');
+        document.body.classList.add('ready');
+      }
+
+      window.addEventListener('load', () => setTimeout(hideLoader, 1500));
+      setTimeout(hideLoader, 3200); // أمان إذا تأخرت صورة as.jpg
+
+      // إضاءة خفيفة تتبع المؤشر على الشاشات الكبيرة
+      window.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        document.documentElement.style.setProperty('--mx', e.clientX + 'px');
+        document.documentElement.style.setProperty('--my', e.clientY + 'px');
+      }, { passive: true });
+
+      // نسخ رابط الواتساب بدون فتح الرابط
+      document.querySelectorAll('.copy-tag').forEach((btn) => {
+        btn.addEventListener('click', async (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const url = btn.getAttribute('data-copy');
+          try {
+            await navigator.clipboard.writeText(url);
+          } catch {
+            const ta = document.createElement('textarea');
+            ta.value = url;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+          }
+          toast.classList.add('show');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+        });
+      });
+    })();
   </script>
 </body>
 </html>
